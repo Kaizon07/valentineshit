@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Be My Valentine?</title>
+    <style>
+      body {
+        font-family: "Arial", sans-serif;
+        background-color: #fce4ec; /* Light pink background */
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        overflow: hidden;
+        text-align: center;
+      }
+
+      .container {
+        position: relative;
+      }
+
+      h1 {
+        color: #d81b60;
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+      }
+
+      .gif-container img {
+        width: 200px;
+        height: auto;
+        border-radius: 10px;
+        margin-bottom: 20px;
+      }
+
+      .buttons {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+      }
+
+      button {
+        padding: 10px 20px;
+        font-size: 1.2rem;
+        border: none;
+        border-radius: 50px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+
+      #yesBtn {
+        background-color: #4caf50;
+        color: white;
+        font-weight: bold;
+      }
+
+      #noBtn {
+        background-color: #f44336;
+        color: white;
+        font-weight: bold;
+      }
+
+      /* Success Message Styling */
+      #success-message {
+        display: none;
+        font-size: 2rem;
+        color: #d81b60;
+        font-weight: bold;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      /* ===== NEW: Popup Overlay ===== */
+      #hug-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        padding: 20px;
+      }
+
+      .hug-card {
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 18px 18px 14px;
+        max-width: 360px;
+        width: 100%;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+        text-align: center;
+      }
+
+      .hug-card img {
+        width: 240px;
+        max-width: 100%;
+        height: auto;
+        border-radius: 12px;
+        margin-bottom: 10px;
+      }
+
+      .hug-text {
+        color: #d81b60;
+        font-weight: bold;
+        font-size: 1.25rem;
+        margin: 0 0 12px;
+      }
+
+      .close-btn {
+        background: #d81b60;
+        color: #fff;
+        border-radius: 999px;
+        padding: 10px 16px;
+        font-size: 1rem;
+        font-weight: bold;
+        cursor: pointer;
+        border: none;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container" id="question-container">
+      <div class="gif-container">
+        <img
+          src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbDZxNHRtcGZ0M2dzbWZ4Z2M4dGk1eWl5aWpkcjF4bXF5azJ4Z3J0eSZlcD12MV9zdGlja2Vyc19zZWFyY2gmY3Q9cw/cLS1cfxvGOPVpf9g3y/giphy.gif"
+          alt="Cute Bear"
+        />
+      </div>
+
+      <h1>Will you be my Valentine?</h1>
+
+      <div class="buttons">
+        <button id="yesBtn" type="button">YES</button>
+        <button id="noBtn" type="button">NO</button>
+      </div>
+    </div>
+
+    <div id="success-message">I love u sm sweetheart ❤️</div>
+
+    <!-- NEW: Hugging Bears Popup -->
+    <div id="hug-overlay">
+      <div class="hug-card">
+        <img
+          src="https://media.giphy.com/media/9RMDOtALoaofK/giphy.gif"
+          alt="Hugging Bears"
+        />
+        <p class="hug-text">Hugging youuu 🐻❤️</p>
+        <button class="close-btn" id="closeOverlay" type="button">Close</button>
+      </div>
+    </div>
+
+    <script>
+      const yesBtn = document.getElementById("yesBtn");
+      const noBtn = document.getElementById("noBtn");
+      const questionContainer = document.getElementById("question-container");
+      const successMessage = document.getElementById("success-message");
+
+      // NEW: overlay elements
+      const hugOverlay = document.getElementById("hug-overlay");
+      const closeOverlay = document.getElementById("closeOverlay");
+
+      const noTexts = [
+        "Are you sure?",
+        "Baby u sure",
+        "Babyyyyyy",
+        "Just say yes baby",
+        "Baby pleaseeee",
+      ];
+
+      let noCount = 0;
+      let yesFontSize = 1.2; // in rem
+      let yesPadY = 10;
+      let yesPadX = 20;
+
+      noBtn.addEventListener("click", () => {
+        noBtn.innerText = noTexts[Math.min(noCount, noTexts.length - 1)];
+        noCount++;
+
+        yesFontSize += 0.5;
+        yesPadY += 5;
+        yesPadX += 10;
+
+        yesBtn.style.fontSize = `${yesFontSize}rem`;
+        yesBtn.style.padding = `${yesPadY}px ${yesPadX}px`;
+      });
+
+      yesBtn.addEventListener("click", () => {
+        // show popup hugging gif
+        hugOverlay.style.display = "flex";
+
+        // also show message (optional)
+        questionContainer.style.display = "none";
+        successMessage.style.display = "flex";
+      });
+
+      // close popup button
+      closeOverlay.addEventListener("click", () => {
+        hugOverlay.style.display = "none";
+      });
+
+      // click outside the card to close
+      hugOverlay.addEventListener("click", (e) => {
+        if (e.target === hugOverlay) hugOverlay.style.display = "none";
+      });
+    </script>
+  </body>
+</html>
